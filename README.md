@@ -1,16 +1,23 @@
-# React + Vite
+# BookTage App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+"BookTage" é um aplicativo de biblioteca pessoal digital, onde o usuário pode baixar livros, comprar, fazer listas, avaliar, e criar amizades através da leitura. O aplicativo tem proposta de incentivar a leitura de forma acessível e mais praticidade, com temática de fantasia medieval, para leitores que amam o gênero.
 
-Currently, two official plugins are available:
+#### Informações do Desenvolvimento:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- O protótipo do aplicativo foi criado inicialmente pela plataforma Stitch AI e a importação do React foi pelo AI Studio;
+- O código foi feito em HTML, CSS e JavaScript;
+- Imagens criadas no Ibis Paint X para o Design;
+- Criamos os arquivos em React para funcionamento em formato Mobile;
+- Importamos a biblioteca NPM para gerenciar o desenvolvimento;
+- Utilizamos Claude AI nas últimas etapas para ajustar erros;
 
-## React Compiler
+#### Equipe:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Vivian Moura (Criação do Protótipo/Revisão de Código)
+- Pedro Isaac (Criação do Design)
+- Sara Silva (Desenvolvimento Front-End/Design)
 
-## Expanding the ESLint configuration
+#### Nota:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+O projeto faz parte de uma atividade do curso técnico de Desenvolvimentos de Sistemas da instituição UniAteneu.
+Criamos o projeto em poucos dias, então utilizamos IA para acelerar os ajustes das útilmas etapas antes da entrega.
