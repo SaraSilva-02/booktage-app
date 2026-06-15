@@ -1,0 +1,410 @@
+/* ── IMPORTA VARIÁVEIS GLOBAIS ──
+   Certifique-se de que style.css é carregado antes, ou repita as variáveis abaixo */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --cor-header-footer: #1E0C23;
+    --cor-fundo: #0D0C0B;
+    --cor-botao: #321E59;
+    --cor-deletar: #E85B60;
+    --cor-fonte: #D6A97A;
+    --cor-fonte-suave: rgba(214, 169, 122, 0.55);
+    --cor-borda: rgba(214, 169, 122, 0.15);
+    --cor-surface: rgba(214, 169, 122, 0.05);
+    --fonte-titulo: 'Lora', Georgia, serif;
+    --fonte-corpo: 'DM Sans', sans-serif;
+}
+
+html, body {
+    height: 100%;
+    background-color: var(--cor-fundo);
+    color: var(--cor-fonte);
+    font-family: var(--fonte-corpo);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    max-width: 430px;
+    margin: 0 auto;
+}
+
+/* ── HEADER ── */
+.header-login {
+    background-color: var(--cor-header-footer);
+    padding: 22px 20px 18px;
+    text-align: center;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.header-login h1 {
+    font-family: var(--fonte-titulo);
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--cor-fonte);
+}
+
+.header-sub {
+    font-size: 12px;
+    color: var(--cor-fonte-suave);
+    font-style: italic;
+    margin-top: 2px;
+}
+
+/* ── MAIN ── */
+.main-login {
+    flex: 1;
+    padding: 28px 20px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+/* ── TABS ── */
+.tabs {
+    display: flex;
+    background: var(--cor-surface);
+    border: 1px solid var(--cor-borda);
+    border-radius: 10px;
+    padding: 4px;
+    gap: 4px;
+    margin-bottom: 28px;
+}
+
+.tab {
+    flex: 1;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    color: var(--cor-fonte-suave);
+    font-family: var(--fonte-corpo);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.tab.ativo {
+    background: var(--cor-botao);
+    color: var(--cor-fonte);
+    border: 1px solid var(--cor-borda);
+}
+
+/* ── PAINÉIS ── */
+.painel {
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+    animation: fadeIn 0.2s ease;
+}
+
+.painel.ativo {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.painel-titulo {
+    font-family: var(--fonte-titulo);
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--cor-fonte);
+    margin-bottom: 0;
+}
+
+.painel-sub {
+    font-size: 13px;
+    color: var(--cor-fonte-suave);
+    margin-top: -8px;
+    margin-bottom: 4px;
+}
+
+/* ── CAMPOS ── */
+.campo-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.campo-grupo label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--cor-fonte-suave);
+}
+
+.campo-grupo input {
+    background: var(--cor-surface);
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    padding: 12px 14px;
+    color: var(--cor-fonte);
+    font-family: var(--fonte-corpo);
+    font-size: 14px;
+    outline: none;
+    width: 100%;
+    transition: border-color 0.15s ease;
+}
+
+.campo-grupo input::placeholder {
+    color: rgba(214, 169, 122, 0.3);
+}
+
+.campo-grupo input:focus {
+    border-color: rgba(214, 169, 122, 0.45);
+}
+
+/* ── CAMPO SENHA COM TOGGLE ── */
+.campo-senha {
+    position: relative;
+}
+
+.campo-senha input {
+    padding-right: 44px;
+}
+
+.toggle-senha {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    opacity: 0.5;
+    padding: 0;
+    line-height: 1;
+    transition: opacity 0.15s ease;
+}
+
+.toggle-senha:hover {
+    opacity: 0.8;
+}
+
+/* ── CHECKBOXES ── */
+.campo-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.campo-check input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    background: var(--cor-surface);
+    border: 1px solid var(--cor-borda);
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.campo-check input[type="checkbox"]:checked {
+    background: var(--cor-botao);
+    border-color: rgba(214, 169, 122, 0.4);
+}
+
+.campo-check input[type="checkbox"]:checked::after {
+    content: '✓';
+    color: var(--cor-fonte);
+    font-size: 11px;
+    display: block;
+}
+
+.campo-check label {
+    font-size: 13px;
+    color: var(--cor-fonte-suave);
+    cursor: pointer;
+    line-height: 1.5;
+}
+
+.link-termos {
+    color: var(--cor-fonte);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* ── ESQUECI SENHA ── */
+.link-esqueci {
+    background: none;
+    border: none;
+    color: var(--cor-fonte-suave);
+    font-family: var(--fonte-corpo);
+    font-size: 13px;
+    cursor: pointer;
+    text-align: left;
+    padding: 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    margin-top: -4px;
+    transition: color 0.15s ease;
+}
+
+.link-esqueci:hover {
+    color: var(--cor-fonte);
+}
+
+/* ── BOTÃO PRINCIPAL ── */
+.btn-principal {
+    display: block;
+    width: 100%;
+    background: var(--cor-botao);
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    padding: 13px;
+    color: var(--cor-fonte);
+    font-family: var(--fonte-corpo);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    margin-top: 4px;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-principal:hover {
+    background: rgba(50, 30, 89, 0.85);
+    border-color: rgba(214, 169, 122, 0.3);
+}
+
+/* ── PAINEL RECUPERAR SENHA ── */
+.painel-recuperar {
+    gap: 16px;
+}
+
+.btn-voltar {
+    background: none;
+    border: none;
+    color: var(--cor-fonte-suave);
+    font-family: var(--fonte-corpo);
+    font-size: 13px;
+    cursor: pointer;
+    padding: 0;
+    text-align: left;
+    transition: color 0.15s ease;
+}
+
+.btn-voltar:hover {
+    color: var(--cor-fonte);
+}
+
+.confirmacao {
+    background: rgba(214, 169, 122, 0.07);
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--cor-fonte-suave);
+    margin-top: 4px;
+}
+
+/* ── MENSAGENS DE ERRO / AVISO ── */
+.msg-erro {
+    background: rgba(232, 91, 96, 0.08);
+    border: 1px solid rgba(232, 91, 96, 0.3);
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 13px;
+    color: #E85B60;
+    line-height: 1.5;
+}
+
+.msg-aviso {
+    background: rgba(214, 169, 122, 0.07);
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 13px;
+    color: var(--cor-fonte-suave);
+    line-height: 1.6;
+}
+
+.msg-aviso strong {
+    color: var(--cor-fonte);
+}
+
+/* Botão inline dentro de mensagens */
+.link-inline {
+    background: none;
+    border: none;
+    color: var(--cor-fonte);
+    font-family: var(--fonte-corpo);
+    font-size: 13px;
+    cursor: pointer;
+    padding: 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* ── CAMPO COM ERRO (shake) ── */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%       { transform: translateX(-6px); }
+    40%       { transform: translateX(6px); }
+    60%       { transform: translateX(-4px); }
+    80%       { transform: translateX(4px); }
+}
+
+.campo-erro-shake {
+    animation: shake 0.45s ease;
+    border-color: rgba(232, 91, 96, 0.5) !important;
+}
+
+/* ── BOTÃO DESABILITADO ── */
+.btn-principal:disabled,
+.btn-desabilitado {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* ── DESTAQUE NA ABA CRIAR CONTA ── */
+.tab-destaque {
+    animation: pulsaAba 0.6s ease 2;
+}
+
+@keyframes pulsaAba {
+    0%, 100% { background: transparent; }
+    50%       { background: rgba(50, 30, 89, 0.5); color: var(--cor-fonte); }
+}
+
+/* ── FOOTER ── */
+.footer-login {
+    background-color: var(--cor-header-footer);
+    border-top: 1px solid var(--cor-borda);
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-login a {
+    color: var(--cor-fonte-suave);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.15s ease;
+}
+
+.footer-login a:hover {
+    color: var(--cor-fonte);
+}
